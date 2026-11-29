@@ -286,5 +286,74 @@ var fx=D.querySelector('.sendfx');
 f.querySelector('[data-sms]').addEventListener('click',function(e){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!fx)return;e.preventDefault();var href=this.href;fx.classList.add('on');setTimeout(function(){fx.classList.remove('on');window.location.href=href;},2000);});
 })();
 </script><img src="https://abacus.jasoncameron.dev/hit/717digitalstudio-demos/the-nail-room" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+<style>
+.oa-skel-fab{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:998;background:var(--accent,#27272a);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:15px;font-weight:700;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:nowrap}
+.oa-skel-overlay{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px}
+.oa-skel-overlay.open{display:flex}
+.oa-skel-panel{background:#fff;color:#1c1c1e;width:min(880px,100%);max-height:92vh;overflow:auto;border-radius:14px;font-family:inherit;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.oa-skel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #e4e4e7;position:sticky;top:0;background:#fff}
+.oa-skel-head b{font-size:17px}
+.oa-skel-tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#f4f4f5;border:1px solid #e4e4e7;border-radius:999px;padding:3px 9px;color:#52525b}
+.oa-skel-close{border:1px solid #d4d4d8;background:#fff;border-radius:9px;padding:8px 13px;font-size:14px;cursor:pointer}
+.oa-skel-body{display:grid;grid-template-columns:170px 1fr;min-height:340px}
+.oa-skel-rail{border-right:1px solid #e4e4e7;padding:14px 10px;display:flex;flex-direction:column;gap:4px;background:#fafafa}
+.oa-skel-rail span{padding:9px 11px;border-radius:9px;font-size:14px;color:#3f3f46}
+.oa-skel-rail span.on{background:var(--accent,#27272a);color:#fff}
+.oa-skel-main{padding:16px 18px}
+.oa-skel-note{font-size:13px;color:#52525b;background:#f4f4f5;border-radius:10px;padding:10px 12px;margin:0 0 14px}
+.oa-skel-cards{display:grid;gap:10px}
+.oa-skel-card{border:1px solid #e4e4e7;border-radius:11px;padding:12px 14px}
+.oa-skel-card b{display:block;font-size:15px;margin-bottom:2px}
+.oa-skel-card span{font-size:13px;color:#71717a}
+.oa-skel-pill{float:right;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#71717a;border:1px solid #e4e4e7;border-radius:999px;padding:2px 8px}
+@media (max-width:620px){.oa-skel-body{grid-template-columns:1fr}.oa-skel-rail{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #e4e4e7}.oa-skel-fab{bottom:78px}.oa-skel-tag{white-space:nowrap;font-size:10px;padding:3px 7px}.oa-skel-head{flex-wrap:wrap}}
+</style>
+<button type="button" class="oa-skel-fab" id="oaSkelFab">Sample admin page</button>
+<div class="oa-skel-overlay" id="oaSkel" role="dialog" aria-label="Sample admin page">
+  <div class="oa-skel-panel">
+    <div class="oa-skel-head">
+      <b><span class="oa-skel-biz">Your business</span> · Admin</b>
+      <span class="oa-skel-tag">Barebones preview</span>
+      <button type="button" class="oa-skel-close" id="oaSkelClose">Close</button>
+    </div>
+    <div class="oa-skel-body">
+      <nav class="oa-skel-rail">
+        <span class="on">Today</span><span>Requests</span><span>Calendar</span>
+        <span>Prices</span><span>Hours</span><span>Photos</span><span>Reviews</span>
+      </nav>
+      <div class="oa-skel-main">
+        <p class="oa-skel-note">A barebones preview of the admin page that comes with your site. The full version shows your real requests as they come in, and lets you change your hours, prices, and photos yourself instead of calling me.</p>
+        <div class="oa-skel-cards">
+          <div class="oa-skel-card"><span class="oa-skel-pill">Sample</span><b>New request: Jane D.</b><span>Service, day and time would show here, with her phone number.</span></div>
+          <div class="oa-skel-card"><span class="oa-skel-pill">Sample</span><b>Today at a glance</b><span>Your appointments for the day, in order.</span></div>
+          <div class="oa-skel-card"><span class="oa-skel-pill">Sample</span><b>Follow-ups due</b><span>Past customers it is time to check in with.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var ov = document.getElementById('oaSkel');
+  if (!ov) return;
+  var biz = document.querySelector('.oa-skel-biz');
+  if (biz && document.title) biz.textContent = document.title.split('|')[0].split('\u2014')[0].trim() || biz.textContent;
+  var counted = false;
+  function countOpen() {
+    if (counted) return; counted = true;
+    var slug = location.pathname.split('/').pop().replace(/\.html$/, '');
+    if (!slug) return;
+    try { new Image().src = 'https://abacus.jasoncameron.dev/hit/717digitalstudio-demos/' + encodeURIComponent(slug) + '-admin'; } catch (e) {}
+  }
+  var fab = document.getElementById('oaSkelFab');
+  function open(e) { if (e) e.preventDefault(); ov.classList.add('open'); if (fab) fab.style.display = 'none'; countOpen(); }
+  function close() { ov.classList.remove('open'); if (fab) fab.style.display = ''; }
+  document.getElementById('oaSkelFab').addEventListener('click', open);
+  document.querySelectorAll('.oa-skel-open').forEach(function (a) { a.addEventListener('click', open); });
+  document.getElementById('oaSkelClose').addEventListener('click', close);
+  ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
 </body>
 </html>
