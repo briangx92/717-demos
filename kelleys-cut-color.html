@@ -659,7 +659,7 @@ const SITE = {
     { id: "coloring", name: "Hair coloring", desc: "A new color, or a refresh of the one you have.", icon: "drop", group: "color" }
   ],
   prices: [
-    { group: "Salon services", sample: true, items: [["Standard Service", "$50"]] }
+    { group: "Salon services", sample: true, items: [["Haircut", "$45"], ["Color", "$85"]] }
   ],
   reviews: []
 };
@@ -693,7 +693,7 @@ boot("bind", () => {
     phone: SITE.phoneDisplay,
     callLabel: "Call " + SITE.phoneDisplay,
     callBar: "Call " + SITE.name,
-    kicker: "Local Business · " + SITE.town,
+    kicker: "Hair Salon · " + SITE.town,
     heroSub: SITE.heroSub,
     about: SITE.about,
     addressShort: SITE.street + ", " + SITE.town + ", " + SITE.state,
