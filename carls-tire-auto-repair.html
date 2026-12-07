@@ -694,7 +694,7 @@
       '<div class="s-hero__copy"><p class="s-hero__kicker">' + esc(SITE.trade) + " · " + esc(SITE.town) + '</p><h1>' + esc(SITE.name) + '</h1>' +
       '<p class="s-hero__lede">' + esc(SITE.heroLine) + '</p>' +
       '<div class="s-hero__cta"><a class="c-btn c-btn--signal" href="' + phoneHref + '">' + ICON_PHONE + 'Call ' + esc(SITE.phoneDisplay) + '</a>' +
-      '<a class="c-btn c-btn--ghost-light" href="#services">See services</a></div></div>' +
+      '<a class="c-btn c-btn--ghost-light" href="' + ("sms:+1" + SITE.phoneDigits) + '">Text it to the shop</a></div></div>' +
       '<aside class="s-hero__plate"><span>Find the shop</span><b>' + esc(SITE.street) + '</b><span>' + esc(SITE.cityLine) + '</span>' +
       '<a href="' + esc(SITE.mapsUrl) + '" target="_blank" rel="noopener">Get directions</a></aside>';
   };
