@@ -489,7 +489,7 @@
       <div class="s-ask__head">
         <span class="c-eyebrow">Request</span>
         <h2>Ask about a tattoo or piercing</h2>
-        <p>Add your name and number, or build the full request in a few taps. Then you send it to the shop by text or call.</p>
+        <p>Add your name and number, or build the full request in a few taps. Then you call the shop and read it out.</p>
         <p>Rather talk it through? <a data-href="phone" data-site="phoneDisplay" href="#"></a></p>
       </div>
 
@@ -515,7 +515,7 @@
             <textarea class="s-area" id="t-note" placeholder="A quick line is plenty" autocapitalize="sentences"></textarea>
           </div>
           <button class="s-nbtn s-nbtn--primary s-nbtn--block" id="t-send" type="button" aria-describedby="t-phone-hint" disabled>Get in touch</button>
-          <p class="s-fine">Nothing sends from this page. You send it by text or call.</p>
+          <p class="s-fine">Nothing sends from this page. You send it by calling the shop.</p>
         </div>
 
         <div role="tabpanel" id="panel-guided" aria-labelledby="tab-guided" hidden>
@@ -534,8 +534,7 @@
           <p>Nothing has been sent yet. Pick how you want to send it to the shop.</p>
           <pre class="s-result__text" id="result-text"></pre>
           <div class="s-result__actions">
-            <a class="s-nbtn s-nbtn--primary" id="act-text" href="#">Text it to the shop</a>
-            <a class="s-nbtn" id="act-call" data-href="phone" href="#"></a>
+            <a class="s-nbtn s-nbtn--primary" id="act-call" data-href="phone" href="#">Call now</a>
             <button class="s-nbtn" id="act-copy" type="button">Copy</button>
             <button class="s-nbtn" id="act-edit" type="button">Edit</button>
           </div>
@@ -592,7 +591,6 @@ const SITE = {
   region: "WV",
   phoneDisplay: "+1 304-262-4448",
   phoneHref: "tel:+13042624448",
-  smsHref: "sms:+13042624448",
   areaCode: "304",
   street: "301 N Queen St",
   zip: "25401",
@@ -1040,8 +1038,6 @@ const modules = {
       panels.touch.hidden = true; panels.guided.hidden = true; tabsBox.hidden = true;
       result.hidden = false;
       $("#result-text").textContent = text;
-      $("#act-text").href = SITE.smsHref + "?&body=" + encodeURIComponent(text);
-      $("#act-call").textContent = "Call " + SITE.phoneDisplay;
       $("#copy-status").textContent = "";
       const h = $("#result-title");
       h.focus({ preventScroll: true });
@@ -1052,13 +1048,13 @@ const modules = {
       const status = $("#copy-status");
       try {
         await navigator.clipboard.writeText(text);
-        status.textContent = "Copied. Paste it into a text to the shop.";
+        status.textContent = "Copied. Read it out when you call the shop.";
       } catch (e) {
         const ta = el("textarea", { class: "u-sr", "aria-hidden": "true" }); ta.value = text;
         document.body.append(ta); ta.select();
         let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {}
         ta.remove();
-        status.textContent = ok ? "Copied. Paste it into a text to the shop." : "Copy did not work here. Select the text above and copy it.";
+        status.textContent = ok ? "Copied. Read it out when you call the shop." : "Copy did not work here. Select the text above and copy it.";
       }
     });
     $("#act-edit").addEventListener("click", () => {
