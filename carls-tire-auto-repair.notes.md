@@ -14,7 +14,7 @@ studio link: the brief says facebook.com/717DigitalStudio and the project instru
 console: the hero video and photo tokens 404 until ingest swaps them in. That is expected.
 unfinished: nothing. Real hero video, 6 photos, and hit counter wiring happen at ingest.
 
-## Claude suggestions (intake, 2026-12-06 22:27 ET)
+## Claude suggestions (intake, 2026-12-06 22:32 ET)
 1. Send the shop's logo or a photo of its sign so the palette can be sampled from it instead of the neutral steel and orange.
    Disposition: 
 2. Confirm whether (724) 923-9477 takes text messages. The request's text button assumes it does, with call and copy as the backups.
