@@ -513,7 +513,7 @@
             <textarea class="c-neo-field" id="t-note" rows="3" placeholder="A quick line is plenty" autocapitalize="sentences"></textarea>
           </div>
           <button class="c-neo-btn c-neo-btn--primary" id="t-send" type="button" disabled aria-describedby="t-phone-hint">Get in touch</button>
-          <p class="s-ask__fine">Nothing sends from this page. You send it by text or call.</p>
+          <p class="s-ask__fine">Nothing sends from this page. You send it by calling the shop.</p>
         </div>
       </div>
       <div role="tabpanel" id="panel-build" aria-labelledby="tab-build" hidden></div>
@@ -694,7 +694,7 @@
       '<div class="s-hero__copy"><p class="s-hero__kicker">' + esc(SITE.trade) + " · " + esc(SITE.town) + '</p><h1>' + esc(SITE.name) + '</h1>' +
       '<p class="s-hero__lede">' + esc(SITE.heroLine) + '</p>' +
       '<div class="s-hero__cta"><a class="c-btn c-btn--signal" href="' + phoneHref + '">' + ICON_PHONE + 'Call ' + esc(SITE.phoneDisplay) + '</a>' +
-      '<a class="c-btn c-btn--ghost-light" href="' + ("sms:+1" + SITE.phoneDigits) + '">Text it to the shop</a></div></div>' +
+      '<a class="c-btn c-btn--ghost-light" href="' + phoneHref + '">Call now</a></div></div>' +
       '<aside class="s-hero__plate"><span>Find the shop</span><b>' + esc(SITE.street) + '</b><span>' + esc(SITE.cityLine) + '</span>' +
       '<a href="' + esc(SITE.mapsUrl) + '" target="_blank" rel="noopener">Get directions</a></aside>';
   };
@@ -1117,14 +1117,13 @@
       const text = compose();
       playSend(() => {
         tabs.hidden = true; pT.hidden = true; pB.hidden = true; res.hidden = false;
-        const sms = "sms:+1" + SITE.phoneDigits + "?&body=" + encodeURIComponent(text);
         res.innerHTML = '<h3 tabindex="-1" id="result-h">Your request is ready</h3>' +
           '<p class="s-ask__msg" id="result-msg">' + esc(text) + '</p>' +
-          '<div class="s-ask__actions"><a class="c-neo-btn c-neo-btn--primary" href="' + sms + '">Text it to the shop</a>' +
+          '<div class="s-ask__actions"><a class="c-neo-btn c-neo-btn--primary" href="' + phoneHref + '">Call now</a>' +
           '<a class="c-neo-btn" href="' + phoneHref + '">' + ICON_PHONE + 'Call ' + esc(SITE.phoneDisplay) + '</a>' +
           '<button class="c-neo-btn" type="button" id="r-copy">Copy</button><button class="c-neo-btn" type="button" id="r-edit">Edit</button></div>' +
-          '<p class="s-ask__note" id="r-status" aria-live="polite">Nothing has been sent yet. Text it, call, or copy it to send it yourself.</p>' +
-          '<p class="s-ask__note">Texting needs a mobile line. If it will not go through, call, or copy this and <a href="' + esc(SITE.facebook) + '" target="_blank" rel="noopener">message the shop on Facebook</a>.</p>';
+          '<p class="s-ask__note" id="r-status" aria-live="polite">Nothing has been sent yet. Call the shop, or copy it to send it yourself.</p>' +
+          '<p class="s-ask__note">Or copy this and <a href="' + esc(SITE.facebook) + '" target="_blank" rel="noopener">message the shop on Facebook</a>.</p>';
         $("#r-copy", res).addEventListener("click", () => copyText(text, $("#r-status", res)));
         $("#r-edit", res).addEventListener("click", () => {
           res.hidden = true; tabs.hidden = false;

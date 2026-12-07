@@ -672,7 +672,7 @@
     <p class="s-hero__sub" data-bind="ownWords"></p>
     <div class="s-hero__cta">
       <a class="c-btn c-btn--lg" data-call="Call ">Call</a>
-      <a class="c-btn c-btn--ghost c-btn--lg" href="sms:+18146822005">Text it to the shop</a>
+      <a class="c-btn c-btn--ghost c-btn--lg" href="tel:+18146822005">Call now</a>
     </div>
   </div>
   <p class="s-hero__geo" data-bind="addressLine" aria-hidden="true"></p>
@@ -786,7 +786,7 @@
               <textarea class="c-input" id="t-note" rows="3" placeholder="A quick line is plenty" enterkeyhint="done"></textarea>
             </div>
             <button class="c-nbtn c-nbtn--accent c-nbtn--wide" id="t-send" type="button" disabled aria-describedby="t-phone-hint">Get in touch</button>
-            <p class="s-form__fine">Nothing sends from this page. You send it by text or call.</p>
+            <p class="s-form__fine">Nothing sends from this page. You send it by calling the shop.</p>
           </div>
 
           <div class="s-form__panel" id="panel-guided" role="tabpanel" aria-labelledby="tab-guided" hidden>
@@ -805,9 +805,9 @@
         <div class="s-form__panel" id="result" hidden>
           <h3 class="s-form__q" id="result-title" tabindex="-1">Your request is ready</h3>
           <div class="s-result__text" id="result-text"></div>
-          <p class="s-form__fine">Nothing has been sent yet. Text it or call the shop to send it.</p>
+          <p class="s-form__fine">Nothing has been sent yet. Call the shop to send it.</p>
           <div class="s-result__actions">
-            <a class="c-nbtn c-nbtn--accent" id="res-sms" href="#">Text it to the shop</a>
+            <a class="c-nbtn c-nbtn--accent" href="tel:+18146822005">Call now</a>
             <a class="c-nbtn" id="res-call" data-call="Call " href="#">Call</a>
             <button class="c-nbtn" id="res-copy" type="button">Copy</button>
             <button class="c-nbtn" id="res-edit" type="button">Edit</button>
@@ -1552,7 +1552,6 @@ boot("ask", () => {
   function showResult(msg, path) {
     st.used = path;
     $("#result-text").textContent = msg;
-    $("#res-sms").href = "sms:" + SITE.smsNumber + "?&body=" + encodeURIComponent(msg);
     $("#res-status").textContent = "";
     formMain.hidden = true;
     result.hidden = false;

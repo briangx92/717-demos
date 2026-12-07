@@ -464,7 +464,7 @@
         <p class="s-hero__kicker" data-tpl="{kicker}"></p>
         <div class="s-hero__cta">
           <a class="c-btn c-btn--primary c-btn--lg" data-href="phoneHref" data-tpl="Call {phoneDisplay}"></a>
-          <a class="c-btn c-btn--ghost-dark c-btn--lg" href="sms:+14846603379">Text it to the shop</a>
+          <a class="c-btn c-btn--ghost-dark c-btn--lg" href="tel:+14846603379">Call now</a>
         </div>
       </div>
       <p class="s-hero__aside" data-tpl="{tagline}"></p>
@@ -558,7 +558,7 @@
     <div class="s-ask__intro">
       <p class="c-eyebrow">Request</p>
       <h2 id="ask-title">Tell us what your car needs</h2>
-      <p class="s-ask__lede">Put your request together in a few taps, then send it to the shop by text or call.</p>
+      <p class="s-ask__lede">Put your request together in a few taps, then call the shop to send it in.</p>
       <p class="s-ask__call">Rather talk it through?&nbsp;<a data-href="phoneHref" data-tpl="Call {phoneDisplay}"></a></p>
     </div>
     <div class="c-nm s-form" id="request-form">
@@ -584,7 +584,7 @@
         </div>
         <div class="u-stack">
           <button type="button" class="c-nm-btn c-nm-btn--primary" id="t-send" disabled aria-describedby="t-phone-hint">Get in touch</button>
-          <p class="s-form__fine">Nothing sends from this page. You send it by text or call.</p>
+          <p class="s-form__fine">Nothing sends from this page. You send it by calling the shop.</p>
         </div>
       </div>
 
@@ -608,7 +608,7 @@
         <p class="s-form__fine">Nothing has been sent yet. Pick how you want to send this to the shop.</p>
         <div class="s-result__text" id="result-text"></div>
         <div class="s-result__actions">
-          <a class="c-nm-btn c-nm-btn--primary" id="res-sms" href="#">Text it to the shop</a>
+          <a class="c-nm-btn c-nm-btn--primary" data-href="phoneHref">Call now</a>
           <a class="c-nm-btn" id="res-call" data-href="phoneHref" data-tpl="Call {phoneDisplay}"></a>
           <button type="button" class="c-nm-btn" id="res-copy">Copy</button>
           <button type="button" class="c-nm-btn" id="res-edit">Edit</button>
@@ -1371,7 +1371,6 @@ register("ask", root => {
     st.from = from;
     playSend(() => {
       q("#result-text").textContent = text;
-      q("#res-sms").href = "sms:" + SITE.phoneIntl + "?&body=" + encodeURIComponent(text);
       tabsBox.hidden = true;
       panels.touch.hidden = true;
       panels.build.hidden = true;
