@@ -99,6 +99,7 @@
   .c-btn--ink{ background:var(--ink); border-color:var(--ink); color:var(--bone); }
   .c-btn--bone{ background:var(--bone); border-color:var(--bone); color:var(--ink); }
   .c-btn--sm{ min-height:44px; padding:0 var(--sp-2); }
+  .c-btn--big{ min-height:calc(48px + var(--sp-1)); padding-inline:var(--sp-4); font-size:var(--t1); }
   @media (hover:hover){
     .c-btn:not(:disabled):hover{ transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--ink); }
     .c-btn--ghost:not(:disabled):hover{ box-shadow:4px 4px 0 var(--accent); }
@@ -380,8 +381,8 @@
           <p class="s-hero__kicker" data-site="tradeLine"></p>
           <h1 data-site="name"></h1>
           <div class="s-hero__cta">
-            <a class="c-btn" data-href="phone" data-site="callLong" href="#"></a>
-            <a class="c-btn c-btn--ghost" href="#services">See services</a>
+            <a class="c-btn c-btn--big" href="#ask">Start a request</a>
+            <a class="c-btn c-btn--ghost c-btn--big" data-href="phone" href="#">Call now</a>
           </div>
         </div>
         <p class="s-hero__rail" data-site="railLine"></p>
