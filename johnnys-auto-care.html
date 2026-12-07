@@ -611,7 +611,7 @@
         <p class="c-sub">Nothing has gone out yet. Send it from your phone.</p>
         <pre class="s-result__text" id="result-text"></pre>
         <div class="s-result__actions">
-          <a class="c-btn" id="r-sms">Text it to the shop</a>
+          <a class="c-btn" id="r-sms">Call now</a>
           <a class="c-btn c-btn--ghost" data-href="phoneHref">Call&nbsp;<span data-fact="phone"></span></a>
           <button class="c-btn c-btn--ghost" id="r-copy" type="button">Copy</button>
           <button class="c-btn c-btn--ghost" id="r-edit" type="button">Edit</button>
@@ -686,7 +686,6 @@ const SITE = {
   town: "Allentown, PA",
   phone: "(610) 730-5539",
   phoneHref: "tel:+16107305539",
-  smsHref: "sms:+16107305539",
   address: { street: "628 E Cedar St", city: "Allentown", region: "PA", zip: "18109" },
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Johnny%27s%20Auto%20Care%20628%20E%20Cedar%20St%20Allentown%20PA%2018109",
   reviewsUrl: "https://www.google.com/maps/search/?api=1&query=Johnny%27s%20Auto%20Care%20628%20E%20Cedar%20St%20Allentown%20PA%2018109",
@@ -1450,7 +1449,7 @@ boot("ask", () => {
     S.lastPath = path;
     const text = compose(path);
     $("result-text").textContent = text;
-    $("r-sms").href = SITE.smsHref + "?&body=" + encodeURIComponent(text);
+    $("r-sms").href = SITE.phoneHref;
     $("r-status").textContent = "";
     $("ask-form").hidden = true;
     $("ask-switch").hidden = true;

@@ -357,7 +357,7 @@ footer.site a:hover{text-decoration:underline}
           <div class="hint">This page does not send anything on its own. Text the request to Haines Restoration and Repair, or call and read it out. Your appointment is set once it is confirmed.</div>
           <div class="bsum" id="bsum" aria-live="polite"></div>
           <div class="bnav">
-            <a class="btn btn-acc" id="smsBtn" href="sms:+15705972136">Text it to Haines Restoration and Repair</a>
+            <a class="btn btn-acc" id="smsBtn" href="tel:+15705972136">Call now</a>
             <a class="btn btn-ghost" href="tel:+15705972136">Call instead</a>
             <button type="button" class="btn btn-ghost" id="copyBtn">Copy request</button>
             <button type="button" class="btn btn-ghost" data-back>Back</button>
@@ -537,7 +537,6 @@ footer.site a:hover{text-decoration:underline}
     if(n===4){
       var text=compose();
       document.getElementById('bsum').textContent=text;
-      document.getElementById('smsBtn').href='sms:+15705972136?&body='+encodeURIComponent(text);
     }
     if(state.started){
       var q=document.querySelector('.bstep.on .q');

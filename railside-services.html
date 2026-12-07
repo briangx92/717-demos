@@ -350,7 +350,7 @@ footer.site a:hover{text-decoration:underline}
           <div class="hint">This page does not send anything on its own. Text the request to Railside Services, or call and read it out. Your appointment is set once it is confirmed.</div>
           <div class="bsum" id="bsum" aria-live="polite"></div>
           <div class="bnav">
-            <a class="btn btn-acc" id="smsBtn" href="sms:+15704907575">Text it to Railside Services</a>
+            <a class="btn btn-acc" id="smsBtn" href="tel:+15704907575">Call now</a>
             <a class="btn btn-ghost" href="tel:+15704907575">Call instead</a>
             <button type="button" class="btn btn-ghost" id="copyBtn">Copy request</button>
             <button type="button" class="btn btn-ghost" data-back>Back</button>
@@ -530,7 +530,6 @@ footer.site a:hover{text-decoration:underline}
     if(n===4){
       var text=compose();
       document.getElementById('bsum').textContent=text;
-      document.getElementById('smsBtn').href='sms:+15704907575?&body='+encodeURIComponent(text);
     }
     if(state.started){
       var q=document.querySelector('.bstep.on .q');
