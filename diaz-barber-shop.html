@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diaz Barber Shop | Barber shop in Harrisburg</title>
+<meta name="description" content="Barber operation in Harrisburg, PA whose only known public presence is a personal Facebook profile for &#x27;Jonathan Diaz&#x27;...">
+<style>
+:root{
+  --bg:#f6f1e7; --surface:#fffdf8; --ink:#1d1a16; --ink-soft:#5c554b;
+  --accent:#8c2b23; --accent-ink:#fff8ee; --line:#ddd3c0;
+  --navy:#22304a; --radius:4px;
+  --font-display:Georgia,"Times New Roman",serif;
+  --font-body:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --wrap:1200px;
+}
+*,*::before,*::after{ box-sizing:border-box; margin:0; }
+img,video{ max-width:100%; display:block; }
+button{ font:inherit; cursor:pointer; }
+a{ color:inherit; }
+html{ scroll-behavior:smooth; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--font-body); line-height:1.55; }
+h1,h2,h3{ font-family:var(--font-display); line-height:1.12; font-weight:700; }
+.wrap{ max-width:var(--wrap); margin-inline:auto; padding-inline:20px; }
+.section{ padding-block:52px; }
+.btn{ display:inline-block; padding:13px 24px; border-radius:var(--radius); border:2px solid var(--accent);
+  background:var(--accent); color:var(--accent-ink); text-decoration:none; font-weight:700; letter-spacing:.02em; }
+.btn.ghost{ background:transparent; color:var(--accent); }
+.btn.light{ background:var(--surface); border-color:var(--surface); color:var(--ink); }
+
+.site-head{ position:sticky; top:0; z-index:40; background:var(--surface); border-bottom:3px solid var(--navy); }
+.site-head .wrap{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:12px; }
+.site-head .name{ font-family:var(--font-display); font-size:1.3rem; font-weight:700; text-decoration:none; }
+.site-head .call{ padding:10px 18px; }
+
+.hero{ position:relative; background:
+  repeating-linear-gradient(45deg,#22304a 0 26px,#31456a 26px 52px);
+  color:#fff; }
+.hero-media{ width:100%; height:min(80vh,620px); object-fit:cover; background:#22304a; }
+.hero-shade{ position:absolute; inset:0; background:linear-gradient(to top, rgba(16,14,10,.82), rgba(16,14,10,.25) 55%, rgba(16,14,10,.05)); }
+.hero-copy{ position:absolute; inset-inline:0; bottom:0; }
+.hero-copy .wrap{ padding-block:30px; }
+.kicker{ text-transform:uppercase; letter-spacing:.18em; font-size:.78rem; font-weight:700; color:#f0d9a8; }
+.hero h1{ font-size:clamp(2.1rem,6.5vw,3.8rem); margin-block:8px; }
+.rating-line{ font-weight:700; color:#ffe9b0; }
+.hero .sub{ max-width:34rem; margin-top:6px; color:#f3ead8; }
+.hero-cta{ display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+
+.ticker{ display:flex; align-items:stretch; background:var(--ink); color:var(--bg); overflow:hidden; }
+.ticker-end{ padding:11px 16px; font-weight:700; white-space:nowrap; text-decoration:none; display:flex; align-items:center; text-transform:uppercase; letter-spacing:.08em; font-size:.85rem; }
+.ticker-track{ flex:1; overflow:hidden; display:flex; align-items:center; }
+.ticker-scroll{ white-space:nowrap; animation:tickmove 30s linear infinite; }
+@keyframes tickmove{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+@media (prefers-reduced-motion: reduce){ .ticker-scroll{ animation:none; } .hero-media{ } html{ scroll-behavior:auto; } }
+
+.sec-head{ border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:22px; display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+.sec-head h2{ font-size:1.7rem; text-transform:uppercase; letter-spacing:.04em; }
+.sec-head p{ color:var(--ink-soft); font-size:.95rem; }
+.services-slot{ display:grid; gap:14px; grid-template-columns:1fr; }
+.services-slot > *{ background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:var(--radius); padding:18px; }
+
+.work-card{ background:var(--navy); color:#f6f1e7; border-radius:var(--radius); padding:34px 24px; text-align:center; }
+.work-card h2{ font-size:1.8rem; margin-bottom:8px; }
+.work-card p{ color:#cfd8ea; margin-bottom:18px; }
+.overlay{ position:fixed; inset:0; z-index:80; background:#141210; color:#f6f1e7; overflow:auto; padding:22px 18px 40px; }
+.overlay-head{ max-width:var(--wrap); margin-inline:auto; display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.overlay-body{ max-width:var(--wrap); margin-inline:auto; }
+.overlay-body img{ width:100%; height:auto; border-radius:var(--radius); margin-bottom:14px; }
+
+.reviews-slot{ display:grid; gap:14px; grid-template-columns:1fr; }
+.reviews-slot > *{ background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--navy); border-radius:var(--radius); padding:18px; }
+
+.visit-grid{ display:grid; gap:16px; grid-template-columns:1fr; }
+.visit-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+.visit-card h3{ margin-bottom:10px; font-size:1.15rem; text-transform:uppercase; letter-spacing:.05em; }
+.hours-slot table{ width:100%; border-collapse:collapse; }
+.hours-slot td{ padding:.32rem 0; }
+.hours-slot td:last-child{ text-align:right; white-space:nowrap; }
+.addr{ font-size:1.05rem; margin-bottom:12px; }
+.visit-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+
+.pick-zone{ border:2px solid var(--ink); border-radius:var(--radius); background:var(--surface); padding:20px; max-width:720px; margin-inline:auto; }
+.pick-zone h2{ text-align:center; font-size:1.6rem; margin-bottom:6px; }
+.pick-zone .lede{ text-align:center; color:var(--ink-soft); margin-bottom:18px; }
+.pick-group{ margin-bottom:18px; }
+.pick-label{ display:block; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:var(--ink-soft); margin-bottom:8px; }
+.pick-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.pick-tile{ padding:15px 10px; border:2px solid var(--line); border-radius:var(--radius); background:var(--bg);
+  font-weight:600; text-align:center; color:var(--ink); }
+.pick-tile[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+.pick-escape{ grid-column:1 / -1; }
+.pick-cta{ text-align:center; margin-top:6px; }
+
+.site-foot{ border-top:3px solid var(--navy); padding-block:28px; background:var(--surface); }
+.site-foot .wrap{ display:flex; flex-direction:column; gap:12px; }
+.site-foot nav{ display:flex; gap:20px; flex-wrap:wrap; }
+.site-foot nav a{ text-decoration:none; font-weight:600; }
+.foot-slot{ color:var(--ink-soft); }
+
+.callbar{ position:fixed; inset-inline:0; bottom:0; z-index:40; display:flex; }
+.callbar a{ flex:1; text-align:center; padding:15px; background:var(--accent); color:var(--accent-ink); text-decoration:none; font-weight:700; }
+body{ padding-bottom:52px; }
+
+@media (min-width:900px){
+  .section{ padding-block:76px; }
+  .hero-copy .wrap{ padding-block:44px; display:grid; grid-template-columns:minmax(0,640px) 1fr; }
+  .hero-copy .inner{ grid-column:1; }
+  .services-slot{ grid-template-columns:repeat(3,1fr); }
+  .reviews-slot{ grid-template-columns:repeat(3,1fr); }
+  .visit-grid{ grid-template-columns:1.1fr .9fr; align-items:start; }
+  .pick-grid{ grid-template-columns:repeat(4,1fr); }
+  .pick-escape{ grid-column:1 / -1; }
+  .callbar{ display:none; }
+  body{ padding-bottom:0; }
+  .site-foot .wrap{ flex-direction:row; align-items:center; justify-content:space-between; }
+}
+.lbl-long{ display:none; }
+@media (min-width:900px){ .lbl-short{ display:none; } .lbl-long{ display:inline; } }
+</style>
+<style>
+:root{
+  --bg: #f7f2e7;
+  --surface: #fffdf7;
+  --ink: #1d2735;
+  --ink-soft: #5b6472;
+  --line: #ddd3bd;
+  --accent: #b3352c;
+  --accent-ink: #ffffff;
+  --navy: #1d2735;
+  --blush: #f3e2d3;
+  --steel: #2c353d;
+  --gold: #c8912a;
+  --mint: #dcead9;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+}
+</style>
+</head>
+<body data-slug="diaz-barber-shop">
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="name" href="#">Diaz Barber Shop</a>
+    <a class="btn call" href="tel:+17178313970"><span class="lbl-short">Call</span><span class="lbl-long">Call the shop</span></a>
+  </div>
+</header>
+
+<section class="hero">
+  <video class="hero-media" autoplay muted loop playsinline src="diaz-barber-shop-hero.mp4"></video>
+  <div class="hero-shade"></div>
+  <div class="hero-copy">
+    <div class="wrap">
+      <div class="inner">
+        <p class="kicker">Barber shop · Harrisburg</p>
+        <h1>Diaz Barber Shop</h1>
+        <p class="rating-line"></p>
+        <p class="sub">Barber operation in Harrisburg, PA whose only known public presence is a personal Facebook profile for &#x27;Jonathan Diaz&#x27;...</p>
+        <div class="hero-cta">
+          <a class="btn" href="tel:+17178313970"><span class="lbl-short">Call</span><span class="lbl-long">Call the shop</span></a>
+          <a class="btn ghost" href="https://m.me/100063595463020">Message on Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <a class="ticker-end" href="tel:+17178313970"><span class="lbl-short">Call</span><span class="lbl-long">Call the shop</span></a>
+  <div class="ticker-track"><span class="ticker-scroll" id="ticker-scroll"></span></div>
+  <a class="ticker-end" href="#request">Book</a>
+</div>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="sec-head"><h2>Cuts and services</h2><p>Walk-ins welcome when a chair is open.</p></div>
+    <div class="services-slot"><div><h3>Haircut</h3><p>Cut, wash, and style.</p><p class="svc-price"><strong>$25</strong><span class="pill" style="display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid currentColor;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px;opacity:.75">Sample</span></p></div>
+      <div><h3>Beard Trim</h3><p>Beard trim and shaping.</p><p class="svc-price"><strong>$15</strong><span class="pill" style="display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid currentColor;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px;opacity:.75">Sample</span></p></div>
+      <div><h3>Hot Towel Shave</h3><p>Straight razor shave with a hot towel.</p><p class="svc-price"><strong>$20</strong><span class="pill" style="display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid currentColor;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px;opacity:.75">Sample</span></p></div>
+      <div><h3>Haircut and Beard</h3><p>Cut, wash, and style.</p><p class="svc-price"><strong>$15</strong><span class="pill" style="display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid currentColor;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px;opacity:.75">Sample</span></p></div>
+      <div><h3>Kids Haircut</h3><p>Cut, wash, and style.</p><p class="svc-price"><strong>$20</strong><span class="pill" style="display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid currentColor;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px;opacity:.75">Sample</span></p></div>
+      <div><h3>Line Up</h3><p class="svc-price"><strong>$25</strong><span class="pill" style="display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid currentColor;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px;opacity:.75">Sample</span></p></div>
+      <div><h3>Sample prices</h3><p>Sample prices for illustration. Call for current pricing.</p></div></div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="work-card">
+      <h2>Recent work</h2>
+      <p>Fresh cuts from the chairs at Diaz Barber Shop.</p>
+      <button class="btn light" id="gallery-open" type="button">See recent work</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="sec-head"><h2>What folks say</h2></div>
+    <div class="reviews-slot"></div>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="wrap">
+    <div class="sec-head"><h2>Visit the shop</h2></div>
+    <div class="visit-grid">
+      <div class="visit-card">
+        <h3>Hours</h3>
+        <div class="hours-slot"><table>
+        <tr><td>Hours</td><td>Call for hours</td></tr>
+      </table></div>
+      </div>
+      <div class="visit-card">
+        <h3>Find us</h3>
+        <p class="addr">Harrisburg</p>
+        <p>(717) 831-3970</p>
+        <div class="visit-actions">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Diaz+Barber+Shop+Harrisburg" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="request">
+  <div class="wrap">
+    <div class="pick-zone">
+      <h2>Book a chair</h2>
+      <p class="lede">Pick what you need. We will take it from there.</p>
+      <div class="pick-group">
+        <span class="pick-label">The cut</span>
+        <div class="pick-grid">
+          <button class="pick-tile" type="button" aria-pressed="false">Haircut</button>
+          <button class="pick-tile" type="button" aria-pressed="false">Skin fade</button>
+          <button class="pick-tile" type="button" aria-pressed="false">Beard trim</button>
+          <button class="pick-tile" type="button" aria-pressed="false">Hot towel shave</button>
+        </div>
+      </div>
+      <div class="pick-group">
+        <span class="pick-label">When</span>
+        <div class="pick-grid">
+          <button class="pick-tile" type="button" aria-pressed="false">Today</button>
+          <button class="pick-tile" type="button" aria-pressed="false">This week</button>
+          <button class="pick-tile" type="button" aria-pressed="false">Saturday</button>
+          <button class="pick-tile" type="button" aria-pressed="false">First opening</button>
+        </div>
+      </div>
+      <div class="pick-grid">
+        <button class="pick-tile pick-escape" type="button" aria-pressed="false" data-escape="1">Not sure yet</button>
+      </div>
+      <div class="pick-cta"><a class="btn" href="tel:+17178313970"><span class="lbl-short">Call</span><span class="lbl-long">Call the shop</span></a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-slot">Diaz Barber Shop · Harrisburg · (717) 831-3970</div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#work">Recent work</a>
+      <a href="https://www.facebook.com/people/Jonathan-Diaz/100063595463020">Facebook</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+.lbl-long{display:none}
+@media (min-width:900px){.lbl-short{display:none}.lbl-long{display:inline}}
+.message-band{background:var(--accent);color:var(--accent-ink);padding:30px 0;text-align:center}
+.message-band p{margin:0 0 14px;font-size:1.05rem;font-weight:600}
+.message-band .btn{background:#ffffff;border-color:#ffffff;color:#1c1c1e}
+</style>
+<section class="message-band"><div class="wrap"><p>Questions about this site?</p><a class="btn" href="https://m.me/717digitalstudio">Message me about this site</a></div></section>
+
+<div class="callbar"><a href="tel:+17178313970">Call</a></div>
+
+<div class="overlay" id="gallery" hidden>
+  <div class="overlay-head">
+    <h2>Recent work</h2>
+    <button class="btn light" id="gallery-close" type="button">Close</button>
+  </div>
+  <div class="overlay-body"></div>
+</div>
+
+<script>
+(function(){
+  var overlay = document.getElementById("gallery");
+  var openBtn = document.getElementById("gallery-open");
+  var closeBtn = document.getElementById("gallery-close");
+  if (openBtn && overlay) openBtn.addEventListener("click", function(){ overlay.hidden = false; });
+  if (closeBtn && overlay) closeBtn.addEventListener("click", function(){ overlay.hidden = true; });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && overlay) overlay.hidden = true; });
+  var tiles = Array.prototype.slice.call(document.querySelectorAll(".pick-tile"));
+  var escapeTile = document.querySelector("[data-escape]");
+  tiles.forEach(function(tile){
+    tile.addEventListener("click", function(){
+      var on = tile.getAttribute("aria-pressed") === "true";
+      if (tile.hasAttribute("data-escape")) {
+        tiles.forEach(function(t){ t.setAttribute("aria-pressed", "false"); });
+        tile.setAttribute("aria-pressed", on ? "false" : "true");
+        return;
+      }
+      tile.setAttribute("aria-pressed", on ? "false" : "true");
+      if (!on && escapeTile) escapeTile.setAttribute("aria-pressed", "false");
+    });
+  });
+})();
+</script>
+
+<style>
+.oa-skel-fab{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:998;background:var(--accent,#27272a);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:15px;font-weight:700;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:nowrap}
+.oa-skel-overlay{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px}
+.oa-skel-overlay.open{display:flex}
+.oa-skel-panel{background:#fff;color:#1c1c1e;width:min(880px,100%);max-height:92vh;overflow:auto;border-radius:14px;font-family:inherit;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.oa-skel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #e4e4e7;position:sticky;top:0;background:#fff}
+.oa-skel-head b{font-size:17px}
+.oa-skel-tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#f4f4f5;border:1px solid #e4e4e7;border-radius:999px;padding:3px 9px;color:#52525b}
+.oa-skel-close{border:1px solid #d4d4d8;background:#fff;border-radius:9px;padding:8px 13px;font-size:14px;cursor:pointer}
+.oa-skel-body{display:grid;grid-template-columns:170px 1fr;min-height:340px}
+.oa-skel-rail{border-right:1px solid #e4e4e7;padding:14px 10px;display:flex;flex-direction:column;gap:4px;background:#fafafa}
+.oa-skel-rail span{padding:9px 11px;border-radius:9px;font-size:14px;color:#3f3f46}
+.oa-skel-rail span.on{background:var(--accent,#27272a);color:#fff}
+.oa-skel-main{padding:16px 18px}
+.oa-skel-note{font-size:13px;color:#52525b;background:#f4f4f5;border-radius:10px;padding:10px 12px;margin:0 0 14px}
+.oa-skel-cards{display:grid;gap:10px}
+.oa-skel-card{border:1px solid #e4e4e7;border-radius:11px;padding:12px 14px}
+.oa-skel-card b{display:block;font-size:15px;margin-bottom:2px}
+.oa-skel-card span{font-size:13px;color:#71717a}
+.oa-skel-pill{float:right;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#71717a;border:1px solid #e4e4e7;border-radius:999px;padding:2px 8px}
+@media (max-width:620px){.oa-skel-body{grid-template-columns:1fr}.oa-skel-rail{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #e4e4e7}.oa-skel-fab{bottom:78px}.oa-skel-tag{white-space:nowrap;font-size:10px;padding:3px 7px}.oa-skel-head{flex-wrap:wrap}}
+</style>
+<button type="button" class="oa-skel-fab" id="oaSkelFab">Sample admin page</button>
+<div class="oa-skel-overlay" id="oaSkel" role="dialog" aria-label="Sample admin page">
+  <div class="oa-skel-panel">
+    <div class="oa-skel-head">
+      <b><span class="oa-skel-biz">Your business</span> · Admin</b>
+      <span class="oa-skel-tag">Barebones preview</span>
+      <button type="button" class="oa-skel-close" id="oaSkelClose">Close</button>
+    </div>
+    <div class="oa-skel-body">
+      <nav class="oa-skel-rail">
+        <span class="on">Today</span><span>Requests</span><span>Calendar</span>
+        <span>Prices</span><span>Hours</span><span>Photos</span><span>Reviews</span>
+      </nav>
+      <div class="oa-skel-main">
+        <p class="oa-skel-note">A barebones preview of the admin page that comes with your site. The full version shows your real requests as they come in, and lets you change your hours, prices, and photos yourself instead of calling me.</p>
+        <div class="oa-skel-cards">
+          <div class="oa-skel-card"><span class="oa-skel-pill">Sample</span><b>New request: Jane D.</b><span>Service, day and time would show here, with her phone number.</span></div>
+          <div class="oa-skel-card"><span class="oa-skel-pill">Sample</span><b>Today at a glance</b><span>Your appointments for the day, in order.</span></div>
+          <div class="oa-skel-card"><span class="oa-skel-pill">Sample</span><b>Follow-ups due</b><span>Past customers it is time to check in with.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var ov = document.getElementById('oaSkel');
+  if (!ov) return;
+  var biz = document.querySelector('.oa-skel-biz');
+  if (biz && document.title) biz.textContent = document.title.split('|')[0].split('\u2014')[0].trim() || biz.textContent;
+  var counted = false;
+  function countOpen() {
+    if (counted) return; counted = true;
+    var slug = location.pathname.split('/').pop().replace(/\.html$/, '');
+    if (!slug) return;
+    try { new Image().src = 'https://abacus.jasoncameron.dev/hit/717digitalstudio-demos/' + encodeURIComponent(slug) + '-admin'; } catch (e) {}
+  }
+  var fab = document.getElementById('oaSkelFab');
+  function open(e) { if (e) e.preventDefault(); ov.classList.add('open'); if (fab) fab.style.display = 'none'; countOpen(); }
+  function close() { ov.classList.remove('open'); if (fab) fab.style.display = ''; }
+  document.getElementById('oaSkelFab').addEventListener('click', open);
+  document.querySelectorAll('.oa-skel-open').forEach(function (a) { a.addEventListener('click', open); });
+  document.getElementById('oaSkelClose').addEventListener('click', close);
+  ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+
+<script>
+(function(){
+  var slug = "diaz-barber-shop";
+  var el = document.getElementById('ticker-scroll');
+  function fill(text){ if (el) el.textContent = text; }
+  var base = 'Thanks for stopping by \u00b7 ';
+  fill(base.repeat(8));
+  if (!slug) return;
+  var url = 'https://abacus.jasoncameron.dev/hit/717digitalstudio-demos/'
+    + encodeURIComponent(slug);
+  function show(n){
+    if (typeof n === 'number' && n > 0) {
+      fill((n + ' people have looked at this page \u00b7 ').repeat(6));
+    }
+  }
+  if (window.fetch) {
+    fetch(url).then(function(r){ return r.json(); })
+      .then(function(d){ show(d && d.value); })
+      .catch(function(){});
+  } else {
+    var img = new Image(); img.src = url;
+  }
+})();
+</script>
+
+</body>
+</html>
