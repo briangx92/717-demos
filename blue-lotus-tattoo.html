@@ -116,7 +116,35 @@ main section{ min-height:100vh; display:flex; align-items:flex-end; padding:0 18
 .callbar a{ flex:1; text-align:center; padding:15px; background:var(--accent); color:var(--accent-ink); text-decoration:none; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
 body{ padding-bottom:54px; }
 
+#oaSkelFab{ left:auto; right:14px; top:12px; bottom:auto; transform:none; padding:9px 15px; font-size:12.5px; }
 @media (min-width:900px){
+  #oaSkelFab{ top:auto; bottom:18px; right:18px; padding:12px 22px; font-size:14px; }
+}
+
+@media (max-width:899px){
+  main section{ padding:0 12px 64px; }
+  .panel{ max-height:38vh; overflow-y:auto; pointer-events:auto; padding:14px 16px; }
+  .kick{ font-size:11px; }
+  .panel h1{ font-size:27px; margin:6px 0 8px; }
+  .panel h2{ font-size:22px; margin:5px 0 8px; }
+  .panel p{ font-size:14px; line-height:1.45; }
+  .panel .cta-row{ margin-top:10px; gap:8px; }
+  .panel .btn{ padding:10px 18px; }
+  .scrolldown{ margin-top:8px; font-size:11.5px; }
+  .panel-photo{ margin:10px 0 2px; }
+  .panel-photo.logo-art img{ width:88px; }
+  .panel-photo.gift-cert img{ width:min(180px,70%); }
+  .flash-strip{ margin-top:10px; gap:6px; padding-bottom:2px; }
+  .flash-strip img{ width:60px; height:60px; border-radius:8px; }
+  .artist-line{ padding:5px 0; }
+  .services-slot > *{ padding:5px 0; }
+  .sample-note{ margin-top:8px; }
+  .hud{ max-width:calc(100vw - 176px); }
+}
+
+@media (min-width:900px){
+  .panel{ max-width:350px; background:color-mix(in srgb, var(--surface) 94%, transparent);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
   .section{ padding-block:82px; }
   .reviews-slot{ grid-template-columns:repeat(3,1fr); }
   .visit-grid{ grid-template-columns:1.1fr .9fr; align-items:start; }
@@ -583,12 +611,14 @@ body{ padding-bottom:54px; }
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  var camDist = 1;
+  var camDist = 1, aimDrop = 0, aimSide = 0;
   function resize() {
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.fov = camera.aspect < 1 ? 68 : 55;
     camDist = camera.aspect >= 1 ? 1 : (camera.aspect < 0.55 ? 1.8 : 1.4);
+    aimDrop = camera.aspect < 1 ? 6.4 * camDist * 0.23 : 0;
+    aimSide = camera.aspect >= 1 ? 1.5 : 0;
     camera.updateProjectionMatrix();
   }
   window.addEventListener('resize', resize); resize();
@@ -609,7 +639,7 @@ body{ padding-bottom:54px; }
       lx + (mix(a.pos[0], b.pos[0]) - lx) * camDist,
       mix(a.pos[1], b.pos[1]),
       lz + (mix(a.pos[2], b.pos[2]) - lz) * camDist);
-    camera.lookAt(lx, ly, lz);
+    camera.lookAt(lx - aimSide, ly - aimDrop, lz);
     if (!reduce) rooms.forEach(function(r){ r.update(t); });
     renderer.render(scene, camera);
   })();
