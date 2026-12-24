@@ -324,7 +324,7 @@
     <nav class="s-header__nav" aria-label="Sections">
       <a href="#services">Services</a><a href="#prices">Prices</a><a href="#work">Recent Work</a><a href="#visit">Visit</a><a href="#ask">Request</a>
     </nav>
-    <a class="c-btn s-header__call" data-tel>Call <span class="s-header__num" data-site="phoneDisplay"></span></a>
+    <a class="c-btn s-header__call" data-tel>Call <span class="s-header__num"> to book</span></a>
   </div>
 </header>
 
@@ -340,7 +340,7 @@
         <p class="s-hero__tag" data-site="tagline"></p>
       </div>
       <div class="s-hero__cta">
-        <a class="c-btn c-btn--rose c-btn--big" data-tel>Call <span data-site="phoneDisplay"></span></a>
+        <a class="c-btn c-btn--rose c-btn--big" data-tel>Call to book</a>
         <a class="c-btn c-btn--light c-btn--big" href="#services">See services</a>
       </div>
     </div>
@@ -397,7 +397,7 @@
       <p class="c-lede" id="visit-line"></p>
       <p class="s-visit__address" id="visit-address"></p>
       <div class="s-visit__actions">
-        <a class="c-btn" data-tel>Call <span data-site="phoneDisplay"></span></a>
+        <a class="c-btn" data-tel>Call to book</a>
         <a class="c-btn c-btn--ghost" id="directions-btn" target="_blank" rel="noopener">
           <svg class="s-visit__pin" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 0C4.5 0 0 4.4 0 9.8 0 16.9 10 24 10 24s10-7.100 10-14.200C20 4.400 15.5 0 10 0zm0 13.500a3.700 3.700 0 1 1 0-7.400 3.700 3.700 0 0 1 0 7.400z"/></svg>
           Get directions
@@ -419,7 +419,7 @@
     <div class="s-ask__intro">
       <h2>Tell us what you're after</h2>
       <p class="c-lede">Leave your number for a call back, or build the full request in a few taps.</p>
-      <p class="s-ask__call">Rather talk it through? <a data-tel>Call <span data-site="phoneDisplay"></span></a></p>
+      <p class="s-ask__call">Rather talk it through? <a data-tel>Call to book</a></p>
     </div>
     <div class="s-form" id="request-form" novalidate>
       <div id="form-entry">
@@ -463,7 +463,7 @@
         <pre id="result-text"></pre>
         <div class="s-result__actions">
           <a class="c-btn c-btn--main" id="act-text">Text it to the shop</a>
-          <a class="c-btn" data-tel>Call <span data-site="phoneDisplay"></span></a>
+          <a class="c-btn" data-tel>Call to book</a>
           <a class="c-btn" id="act-fb" target="_blank" rel="noopener">Copy and message on Facebook</a>
           <button class="c-btn" type="button" id="act-copy">Copy</button>
           <button class="c-btn" type="button" id="act-edit">Edit</button>
@@ -490,7 +490,7 @@
   <button class="c-btn s-jump__up" id="jump-up" type="button" aria-label="Back to top">&#8593;</button>
 </div>
 
-<div class="s-callbar"><a class="c-btn" data-tel>Call <span data-site="phoneDisplay"></span></a></div>
+<div class="s-callbar"><a class="c-btn" data-tel>Call</a></div>
 
 <div class="s-send" id="send-overlay" role="status" hidden></div>
 
@@ -608,7 +608,7 @@ boot("work", () => {
   pages.push({ label: "Your turn", node: el("div", { class: "s-page s-page--book" },
     el("h3", { text: "Walk out feeling like yourself, only better." }),
     el("p", { text: "Call and tell us what you've got in mind." }),
-    el("a", { class: "c-btn c-btn--rose c-btn--big", href: "tel:" + SITE.phoneE164, text: "Call " + SITE.phoneDisplay })) });
+    el("a", { class: "c-btn c-btn--rose c-btn--big", href: "tel:" + SITE.phoneE164, text: "Call to book" })) });
   pages.forEach(p => stage.append(p.node));
   let at = 0;
   function show(n){

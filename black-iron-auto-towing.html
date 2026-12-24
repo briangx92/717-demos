@@ -978,7 +978,7 @@ function boot(name, fn) {
 function bindText(root) {
   $$("[data-bind]", root).forEach(e => { e.textContent = SITE[e.dataset.bind]; });
   $$("[data-call]", root).forEach(e => {
-    e.textContent = e.getAttribute("data-call") + SITE.phoneDisplay;
+    e.textContent = e.closest(".s-callbar") ? "Call" : "Call the shop";
     e.setAttribute("href", SITE.phoneHref);
   });
 }

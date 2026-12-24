@@ -285,7 +285,7 @@
 <header class="s-header" data-module="header">
   <div class="l-wrap">
     <a class="s-header__name" href="#" data-site="name"></a>
-    <a class="c-btn" data-call>Call <span class="s-header__num" data-site="phoneDisplay"></span></a>
+    <a class="c-btn" data-call>Call <span class="s-header__num">to book</span></a>
   </div>
 </header>
 
@@ -543,7 +543,7 @@ const toMinutes = (str) => {
   return ((+m[1] % 12) + (m[3] === "PM" ? 12 : 0)) * 60 + +m[2];
 };
 const allServices = () => SITE.pickGroups.flatMap((g) => g.items);
-const callLabel = () => "Call " + SITE.phoneDisplay;
+const callLabel = () => "Call to book";
 const picks = {
   set: new Set(),
   listeners: [],
@@ -1152,7 +1152,7 @@ const modules = {
     $('[data-footer="phone"]', root).textContent = SITE.phoneDisplay;
   },
   callbar(root) {
-    $("[data-callbar]", root).textContent = callLabel();
+    $("[data-callbar]", root).textContent = "Call";
   },
   jump(box) {
     const bar = $(".s-callbar");

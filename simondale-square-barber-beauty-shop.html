@@ -473,7 +473,7 @@
   <button class="c-btn s-jump__up" id="jump-up" type="button" aria-label="Back to top">&#8593;</button>
 </div>
 
-<div class="s-callbar" data-module="callbar"><a class="c-btn c-btn--big" data-call="full"></a></div>
+<div class="s-callbar" data-module="callbar"><a class="c-btn c-btn--big" data-call="short"></a></div>
 
 <div class="s-send" id="send-overlay" role="status" hidden>
   <div class="s-send__card">
@@ -568,7 +568,7 @@ boot("header", () => {
   document.querySelectorAll("[data-f]").forEach(n => { n.textContent = SITE[n.dataset.f]; });
   document.querySelectorAll("[data-call]").forEach(a => {
     a.href = SITE.phoneHref;
-    a.textContent = a.dataset.call === "short" ? "Call" : "Call " + SITE.phoneDisplay;
+    a.textContent = a.dataset.call === "short" ? "Call" : "Call to book";
   });
 });
 
@@ -638,7 +638,7 @@ boot("work", () => {
     pages.push(page);
   });
   const back = el("div", "s-book__page s-book__back");
-  const call = el("a", "c-btn c-btn--big", "Call " + SITE.phoneDisplay);
+  const call = el("a", "c-btn c-btn--big", "Call to book");
   call.href = SITE.phoneHref;
   back.append(el("h3", "", "Your turn"), el("p", "", "Give us a call and tell us what you've got in mind."), call);
   pages.push(back);

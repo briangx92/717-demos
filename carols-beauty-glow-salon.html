@@ -514,7 +514,7 @@ boot("facts", () => {
   const facts = { name: SITE.name, town: SITE.town + ", " + SITE.region, kicker: SITE.trade + " · " + SITE.town, address: fullAddress };
   $$("[data-fact]").forEach(e => { e.textContent = facts[e.dataset.fact]; });
   $$("[data-tel]").forEach(e => { e.href = "tel:" + SITE.phoneE164; });
-  $$("[data-call]").forEach(e => { e.textContent = "Call " + SITE.phone; });
+  $$("[data-call]").forEach(e => { e.textContent = e.closest(".s-callbar") ? "Call" : "Call to book"; });
 });
 
 boot("schema", () => {

@@ -527,7 +527,7 @@ const clock = m => ((Math.floor(m / 60) + 11) % 12 + 1) + ":" + String(m % 60).p
 
 boot("header", () => {
   document.querySelectorAll("[data-site]").forEach(n => { n.textContent = SITE[n.dataset.site]; });
-  document.querySelectorAll("[data-call]").forEach(a => { a.href = SITE.phoneHref; a.textContent = a.dataset.call + SITE.phoneDisplay; });
+  document.querySelectorAll("[data-call]").forEach(a => { a.href = SITE.phoneHref; a.textContent = a.closest(".s-callbar") ? "Call" : "Call the shop"; });
 });
 
 boot("hero", () => {

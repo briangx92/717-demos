@@ -255,7 +255,7 @@
   <div class="l-wrap">
     <a class="s-header__name" href="#" data-site="name"></a>
     <nav class="s-header__nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Recent Work</a><a href="#visit">Visit</a><a href="#ask">Request</a></nav>
-    <a class="c-btn" data-tel>Call<span class="s-header__num" data-site="phoneDisplay"></span></a>
+    <a class="c-btn" data-tel>Call<span class="s-header__num"> to book</span></a>
   </div>
 </header>
 
@@ -468,8 +468,8 @@ const togglePick = id => { picked.has(id) ? picked.delete(id) : picked.add(id); 
 boot("facts", () => {
   $$("[data-site]").forEach(n => n.textContent = SITE[n.dataset.site]);
   $$("[data-tel]").forEach(a => a.href = "tel:" + SITE.phoneRaw);
-  $$("[data-call]").forEach(a => a.textContent = "Call " + SITE.phoneDisplay);
-  $$("[data-call-intl]").forEach(a => a.textContent = "Call " + SITE.phoneIntl);
+  $$("[data-call]").forEach(a => a.textContent = a.closest(".s-callbar") ? "Call" : "Call to book");
+  $$("[data-call-intl]").forEach(a => a.textContent = "Call to book");
 });
 
 boot("schema", () => {
@@ -855,7 +855,7 @@ boot("ask", () => {
     });
     result.replaceChildren(head, el("pre", { textContent: message }),
       el("div", { className: "s-acts" }, link("Text it to the shop", "sms:" + SITE.phoneRaw + "?&body=" + encodeURIComponent(message), "s-primary"),
-        link("Call " + SITE.phoneDisplay, "tel:" + SITE.phoneRaw), fb, copyBtn, edit), status);
+        link("Call to book", "tel:" + SITE.phoneRaw), fb, copyBtn, edit), status);
     body.hidden = true;
     result.hidden = false;
     head.focus({ preventScroll: true });

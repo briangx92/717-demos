@@ -570,7 +570,7 @@ function fill() {
   document.querySelectorAll("[data-f]").forEach(n => { n.textContent = values[n.dataset.f]; });
   document.querySelectorAll("[data-tel]").forEach(a => {
     a.href = "tel:" + SITE.phoneE164;
-    if (a.hasAttribute("data-tel-label")) a.textContent = "Call " + SITE.phoneDisplay;
+    if (a.hasAttribute("data-tel-label")) a.textContent = a.closest(".s-callbar") ? "Call" : "Call to book";
   });
 }
 

@@ -485,7 +485,7 @@
   <button class="c-btn" id="jump-up" type="button" aria-label="Back to top">&#8593;</button>
 </div>
 
-<div class="s-callbar"><a class="c-btn c-btn--big" data-tel data-fill="callLabel"></a></div>
+<div class="s-callbar"><a class="c-btn c-btn--big" data-tel data-fill="callBar"></a></div>
 
 <div class="s-send" id="send-overlay" role="status" hidden>
   <div class="c-pole" aria-hidden="true"><div class="c-pole__knob"></div><div class="c-pole__cap"></div><div class="c-pole__tube"></div><div class="c-pole__cap"></div><div class="c-pole__knob"></div></div>
@@ -1114,7 +1114,7 @@ const MODULES = {
 };
 
 function fillFacts() {
-  const values = { name: SITE.name, town: SITE.town + ", " + SITE.state, phone: SITE.phone, callLabel: "Call " + SITE.phone, kicker: SITE.trade + " · " + SITE.town };
+  const values = { name: SITE.name, town: SITE.town + ", " + SITE.state, phone: SITE.phone, callLabel: "Call the shop", callBar: "Call", kicker: SITE.trade + " · " + SITE.town };
   document.querySelectorAll("[data-fill]").forEach(n => { if (n.dataset.fill in values) n.textContent = values[n.dataset.fill]; });
   document.querySelectorAll("[data-tel]").forEach(a => a.href = "tel:" + SITE.phoneIntl);
 }

@@ -254,7 +254,7 @@ textarea.s-form__input{min-height:96px;resize:vertical}
 <div class="l-wrap">
 <a class="s-header__name" href="#" data-text="name"></a>
 <nav class="s-header__nav" aria-label="Page"><a href="#services">Services</a><a href="#work">Recent Work</a><a href="#visit">Visit</a><a href="#ask">Order request</a></nav>
-<a class="c-btn c-btn--mustard" data-tel><span>Call<span class="s-header__full" data-text="phoneSpaced"></span></span></a>
+<a class="c-btn c-btn--mustard" data-tel><span>Call<span class="s-header__full"> us</span></span></a>
 </div>
 </header>
 
@@ -497,7 +497,7 @@ boot("facts", () => {
   };
   $$("[data-text]").forEach(n => n.textContent = text[n.dataset.text]);
   $$("[data-tel]").forEach(a => { a.href = TEL; a.setAttribute("aria-label", "Call " + SITE.phone); });
-  $$("[data-call-label]").forEach(a => a.textContent = "Call " + SITE.phone);
+  $$("[data-call-label]").forEach(a => a.textContent = a.closest(".s-callbar") ? "Call" : "Call us");
   $$("[data-facebook]").forEach(a => a.href = SITE.facebook);
   $$("[data-directions]").forEach(a => {
     a.href = MAPS; a.target = "_blank"; a.rel = "noopener";
@@ -561,7 +561,7 @@ MODULES.work = () => {
   });
   pages.push(el("div", { class: "s-book__page s-book__end" },
     el("h3", { text: "Hungry yet?" }), el("p", { text: "Give them a ring." }),
-    el("a", { class: "c-btn c-btn--mustard c-btn--big", href: TEL, text: "Call " + SITE.phone })));
+    el("a", { class: "c-btn c-btn--mustard c-btn--big", href: TEL, text: "Call us" })));
   stage.append(...pages);
   let at = 0;
   function show(n){

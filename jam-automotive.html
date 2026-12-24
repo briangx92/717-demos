@@ -448,7 +448,7 @@
     </nav>
     <a class="c-btn c-btn--primary" data-href="phoneHref">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-      <span class="s-header__call-short">Call</span><span class="s-header__call-long" data-tpl="Call {phoneDisplay}"></span>
+      <span class="s-header__call-short">Call</span><span class="s-header__call-long" data-tpl="Call the shop"></span>
     </a>
   </div>
 </header>
@@ -463,7 +463,7 @@
         <h1 class="s-hero__title"><span data-tpl="{nameFirst}"></span><span data-tpl="{nameRest}"></span></h1>
         <p class="s-hero__kicker" data-tpl="{kicker}"></p>
         <div class="s-hero__cta">
-          <a class="c-btn c-btn--primary c-btn--lg" data-href="phoneHref" data-tpl="Call {phoneDisplay}"></a>
+          <a class="c-btn c-btn--primary c-btn--lg" data-href="phoneHref" data-tpl="Call the shop"></a>
           <a class="c-btn c-btn--ghost-dark c-btn--lg" href="tel:+14846603379">Call now</a>
         </div>
       </div>
@@ -542,7 +542,7 @@
         <h3>Address</h3>
         <p class="s-visit__addr"><span id="visit-street"></span><span id="visit-city"></span></p>
         <div class="s-visit__btns">
-          <a class="c-btn c-btn--primary c-btn--lg" data-href="phoneHref" data-tpl="Call {phoneDisplay}"></a>
+          <a class="c-btn c-btn--primary c-btn--lg" data-href="phoneHref" data-tpl="Call the shop"></a>
           <a class="c-btn c-btn--light c-btn--lg" id="directions-btn" href="#" target="_blank" rel="noopener">
             <svg class="s-visit__pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C7.6 2 4 5.5 4 9.9c0 5.6 6.5 11.6 7.3 12.3a1 1 0 0 0 1.4 0C13.5 21.5 20 15.5 20 9.9 20 5.5 16.4 2 12 2z"/><circle cx="12" cy="9.8" r="3" fill="#fff"/></svg>
             Get directions
@@ -559,7 +559,7 @@
       <p class="c-eyebrow">Request</p>
       <h2 id="ask-title">Tell us what your car needs</h2>
       <p class="s-ask__lede">Put your request together in a few taps, then call the shop to send it in.</p>
-      <p class="s-ask__call">Rather talk it through?&nbsp;<a data-href="phoneHref" data-tpl="Call {phoneDisplay}"></a></p>
+      <p class="s-ask__call">Rather talk it through?&nbsp;<a data-href="phoneHref" data-tpl="Call the shop"></a></p>
     </div>
     <div class="c-nm s-form" id="request-form">
       <div class="s-form__tabs" role="tablist" aria-label="How do you want to reach the shop?">
@@ -609,7 +609,7 @@
         <div class="s-result__text" id="result-text"></div>
         <div class="s-result__actions">
           <a class="c-nm-btn c-nm-btn--primary" data-href="phoneHref">Call now</a>
-          <a class="c-nm-btn" id="res-call" data-href="phoneHref" data-tpl="Call {phoneDisplay}"></a>
+          <a class="c-nm-btn" id="res-call" data-href="phoneHref" data-tpl="Call the shop"></a>
           <button type="button" class="c-nm-btn" id="res-copy">Copy</button>
           <button type="button" class="c-nm-btn" id="res-edit">Edit</button>
         </div>
@@ -638,7 +638,7 @@
   <a href="https://m.me/717digitalstudio" target="_blank" rel="noopener">Message me about this site</a>
 </div>
 
-<div class="s-callbar"><a data-href="phoneHref" data-tpl="Call {phoneDisplay}"></a></div>
+<div class="s-callbar"><a data-href="phoneHref" data-tpl="Call"></a></div>
 
 <div class="s-jump" id="jump" data-module="jump">
   <a class="c-btn c-btn--primary" id="jump-request" href="#ask">Request</a>
@@ -867,7 +867,7 @@ register("work", el => {
   const last = h("section", "s-page s-page--cta");
   last.setAttribute("aria-label", "Call us");
   last.innerHTML = "<h3>Need work done?</h3><p>Call the shop and tell us what's going on with your car.</p>";
-  const call = h("a", "c-btn c-btn--lg", "Call " + SITE.phoneDisplay);
+  const call = h("a", "c-btn c-btn--lg", "Call the shop");
   call.href = SITE.phoneHref;
   last.append(call);
   pages.push({ el: last, label: "Call us" });

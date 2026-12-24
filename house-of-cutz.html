@@ -337,7 +337,7 @@
 <header class="s-header on-dark" data-module="header">
   <div class="l-wrap">
     <a class="s-header__name" href="#top"><span class="c-pole" aria-hidden="true"></span><span data-site="name"></span></a>
-    <a class="c-btn c-btn--sm" data-tel aria-label="Call House of Cutz"><span class="c-ico" data-icon="phone"></span><span>Call</span><span class="u-md" data-site="phone"></span></a>
+    <a class="c-btn c-btn--sm" data-tel aria-label="Call House of Cutz"><span class="c-ico" data-icon="phone"></span><span>Call</span><span class="u-md"> the shop</span></a>
   </div>
 </header>
 
@@ -643,13 +643,13 @@ boot("bind", () => {
     phone: SITE.phoneDisplay,
     kicker: SITE.trade + " · " + SITE.town,
     cityline: SITE.town + ", " + SITE.address.state,
-    callLabel: "Call " + SITE.phoneDisplay,
+    callLabel: "Call the shop",
     callBar: "Call " + SITE.name
   };
   document.querySelectorAll("[data-site]").forEach(el => { const k = el.dataset.site; if (k in v) el.textContent = v[k]; });
   document.querySelectorAll("[data-tel]").forEach(a => { a.href = SITE.phoneHref; });
   document.querySelectorAll("[data-icon]").forEach(s => { s.append(icon(s.dataset.icon)); });
-  document.getElementById("act-call").textContent = "Call " + SITE.phoneDisplay;
+  document.getElementById("act-call").textContent = "Call the shop";
 });
 
 boot("schema", () => {

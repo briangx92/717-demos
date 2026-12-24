@@ -493,7 +493,7 @@ function tip(tone) { var t = el("span", "c-tip"); t.setAttribute("aria-hidden", 
 boot("header", function () {
   var values = { name: SITE.name, kicker: SITE.trade + " · " + SITE.town, heroLine: SITE.heroLine };
   document.querySelectorAll("[data-site]").forEach(function (n) { n.textContent = values[n.dataset.site]; });
-  document.querySelectorAll("[data-call]").forEach(function (a) { a.href = SITE.tel; a.textContent = "Call " + SITE.phoneDisplay; });
+  document.querySelectorAll("[data-call]").forEach(function (a) { a.href = SITE.tel; a.textContent = a.closest(".s-callbar") ? "Call" : "Call to book"; });
 });
 
 boot("services", function () {
@@ -564,7 +564,7 @@ boot("work", function () {
   });
 
   var last = el("div", "s-page s-page--book");
-  var call = el("a", "c-btn c-btn--big", "Call " + SITE.phoneDisplay); call.href = SITE.tel;
+  var call = el("a", "c-btn c-btn--big", "Call to book"); call.href = SITE.tel;
   last.append(el("h3", "", "Your turn."), el("p", "", "Give the shop a call to set up your visit."), call);
   pages.push(last);
 

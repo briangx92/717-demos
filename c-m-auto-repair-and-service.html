@@ -584,8 +584,8 @@ boot("header", function () {
   $$("[data-fill]").forEach(function (n) { n.textContent = fill[n.dataset.fill]; });
   $$("[data-call]").forEach(function (a) {
     a.href = SITE.tel;
-    if (a.dataset.call === "label") a.textContent = "Call " + SITE.phone;
-    if (a.dataset.call === "rather") a.textContent = "Rather talk it through? Call " + SITE.phone;
+    if (a.dataset.call === "label") a.textContent = a.closest(".s-callbar") ? "Call" : "Call the shop";
+    if (a.dataset.call === "rather") a.textContent = "Rather talk it through? Call the shop";
   });
 });
 

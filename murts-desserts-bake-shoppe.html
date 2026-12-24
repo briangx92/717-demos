@@ -483,7 +483,7 @@ try{
   <a class="c-btn" href="#ask">Request</a>
   <button class="c-btn c-btn--light" id="jump-up" type="button" aria-label="Back to top">&#8593;</button>
 </div>
-<div class="s-callbar" data-module="callbar"><a class="c-btn" data-tel data-text="callFull"></a></div>
+<div class="s-callbar" data-module="callbar"><a class="c-btn" data-tel data-text="callBar"></a></div>
 <div class="s-send" id="send" role="status" hidden>
   <div class="s-send__card"><div class="s-send__road" id="send-art"></div><p>Boxing up your ticket</p></div>
 </div>
@@ -512,7 +512,7 @@ boot("text", () => {
   const t = {
     name:SITE.name, kicker:SITE.trade+" · "+SITE.town,
     heroSub:"A bake shoppe on S Market St, and a cupcake trailer at local events around NEPA.",
-    callFull:"Call "+SITE.phone, callLocal:"Call "+SITE.phoneLocal, trailer:SITE.trailer,
+    callFull:"Call us", callLocal:"Call us", callBar:"Call", trailer:SITE.trailer,
     rating:"Rated "+SITE.rating.stars+" out of 5 from "+SITE.rating.count+" Google reviews",
     footerLine:SITE.town+", "+SITE.region+" · "+SITE.phone
   };
@@ -565,7 +565,7 @@ boot("work", () => {
   pages.push(el("div",{class:"s-page s-page--end"},
     el("h3",{text:"Want something from the shoppe?"}),
     el("p",{text:"Give us a call and tell us what you have in mind."}),
-    el("a",{class:"c-btn c-btn--big",href:SITE.tel,text:"Call "+SITE.phoneLocal})));
+    el("a",{class:"c-btn c-btn--big",href:SITE.tel,text:"Call us"})));
   stage.append(...pages);
   let at = 0;
   function show(n){

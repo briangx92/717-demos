@@ -534,7 +534,7 @@ boot("bind", function () {
   document.querySelectorAll("[data-text]").forEach(function (n) { n.textContent = SITE[n.dataset.text]; });
   document.querySelectorAll("[data-town]").forEach(function (n) { n.textContent = SITE.town + ", " + SITE.state; });
   document.querySelectorAll("[data-tel]").forEach(function (n) { n.href = SITE.tel; });
-  document.querySelectorAll("[data-call-label]").forEach(function (n) { n.textContent = "Call " + SITE.phoneDisplay; });
+  document.querySelectorAll("[data-call-label]").forEach(function (n) { n.textContent = n.closest(".s-callbar") ? "Call" : "Call the shop"; });
   document.querySelectorAll("[data-facebook]").forEach(function (n) { n.href = SITE.facebook; });
 });
 

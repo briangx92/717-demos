@@ -522,7 +522,7 @@
   <button class="c-btn s-jump__up" id="jump-up" type="button" aria-label="Back to top">&#8593;</button>
 </div>
 
-<div class="s-callbar"><a class="c-btn" data-tel data-bind="callShort"></a></div>
+<div class="s-callbar"><a class="c-btn" data-tel data-bind="callBar"></a></div>
 
 <div class="s-send" id="send-overlay" role="status" hidden>
   <div class="s-send__card">
@@ -610,8 +610,8 @@ const SITE = {
       kicker: SITE.trade + " · " + SITE.town,
       heroLine: SITE.heroLine,
       phone: SITE.phoneDisplay,
-      callShort: "Call " + SITE.phoneDisplay,
-      callIntl: "Call " + SITE.phoneIntl,
+      callShort: "Call us", callBar: "Call",
+      callIntl: "Call us",
       visitLine: "Visit us in " + SITE.town + ", or call " + SITE.phoneIntl + "."
     };
     document.querySelectorAll("[data-bind]").forEach(n => { n.textContent = text[n.dataset.bind]; });

@@ -346,7 +346,7 @@ SITE.mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURICom
     <nav class="s-header__nav" aria-label="Page sections">
       <a href="#services">Services</a><a href="#work">Recent Work</a><a href="#visit">Visit</a><a href="#ask">Request</a>
     </nav>
-    <a class="c-btn" data-tel>Call <span class="s-header__num" data-fill="phoneDisplay"></span></a>
+    <a class="c-btn" data-tel>Call <span class="s-header__num">the shop</span></a>
   </div>
   <div class="c-stripe" aria-hidden="true"></div>
 </header>
@@ -360,7 +360,7 @@ SITE.mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURICom
     <h1 id="hero-name"></h1>
     <p class="s-hero__line" id="hero-line"></p>
     <div class="s-hero__cta">
-      <a class="c-btn c-btn--big" data-tel>Call <span data-fill="phoneDisplay"></span></a>
+      <a class="c-btn c-btn--big" data-tel>Call the shop</a>
       <a class="c-btn c-btn--ghost c-btn--big" href="#services">See services</a>
     </div>
   </div>
@@ -415,7 +415,7 @@ SITE.mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURICom
         <div class="s-page s-page--call" hidden>
           <h3>Time for a cut?</h3>
           <p>Give the shop a call.</p>
-          <a class="c-btn c-btn--big" data-tel>Call <span data-fill="phoneDisplay"></span></a>
+          <a class="c-btn c-btn--big" data-tel>Call the shop</a>
         </div>
       </div>
       <div class="s-book__nav">
@@ -442,7 +442,7 @@ SITE.mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURICom
       <div>
         <p class="s-visit__address" id="visit-address"></p>
         <div class="s-visit__actions">
-          <a class="c-btn c-btn--big" data-tel>Call <span data-fill="phoneDisplay"></span></a>
+          <a class="c-btn c-btn--big" data-tel>Call the shop</a>
           <a class="c-btn c-btn--ghost c-btn--big" id="directions-btn" target="_blank" rel="noopener">
             <svg class="c-pin" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 0C4.5 0 0 4.3 0 9.7 0 16.5 10 24 10 24s10-7.500 10-14.300C20 4.300 15.500 0 10 0zm0 13.500a3.800 3.800 0 1 1 0-7.600 3.800 3.800 0 0 1 0 7.600z"/></svg>
             Get directions
@@ -460,7 +460,7 @@ SITE.mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURICom
       <p class="c-kicker">Request</p>
       <h2>Tell the shop what you need</h2>
       <p>Leave your number for a call back, or build the full request in a few taps.</p>
-      <p>Rather talk it through? <a data-tel>Call <span data-fill="phoneDisplay"></span></a></p>
+      <p>Rather talk it through? <a data-tel>Call the shop</a></p>
     </div>
     <div class="s-panel" id="panel">
       <div id="paths">
@@ -506,7 +506,7 @@ SITE.mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURICom
   <a class="c-btn" id="jump-request" href="#ask">Request</a>
   <button class="c-btn s-jump__up" id="jump-up" type="button" aria-label="Back to top">&#8593;</button>
 </div>
-<div class="s-callbar" data-module="callbar"><a class="c-btn" data-tel>Call <span data-fill="phoneDisplay"></span></a></div>
+<div class="s-callbar" data-module="callbar"><a class="c-btn" data-tel>Call</a></div>
 
 <div class="s-snip" id="snip" hidden aria-hidden="true">
   <div class="s-snip__ticket">
@@ -913,7 +913,7 @@ boot("ask", () => {
       el("p", { text: "It has not been sent yet. Message or call the shop to send it." }),
       el("pre", { text: text }),
       el("a", { class: "c-btn c-btn--big", href: SITE.messageUrl, target: "_blank", rel: "noopener", text: "Copy and message on Facebook", onclick: copy }),
-      el("a", { class: "c-btn c-btn--ghost c-btn--big", href: SITE.tel, text: "Call " + SITE.phoneDisplay }),
+      el("a", { class: "c-btn c-btn--ghost c-btn--big", href: SITE.tel, text: "Call the shop" }),
       el("button", { type: "button", class: "c-btn c-btn--ghost", text: "Copy", onclick: copy }),
       el("button", { type: "button", class: "c-btn c-btn--ghost", text: "Edit", onclick: () => {
         result.hidden = true; byId("paths").hidden = false; setPath(path);
